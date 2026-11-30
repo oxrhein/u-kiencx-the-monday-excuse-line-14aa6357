@@ -46,6 +46,9 @@ ENTRY_LINE = (
     "until Tuesday."
 )
 
+# The gate's ceiling for this bounty, in characters.
+MAX_CHARS = 160
+
 
 def pick_output_folder() -> Path:
     """Where the entry goes: the kit's output folder when set."""
@@ -56,10 +59,11 @@ def pick_output_folder() -> Path:
 
 
 def check_line(line: str) -> None:
-    """One line, 1-160 characters, not blank."""
+    """One line, 1-MAX_CHARS characters, not blank."""
     assert line.strip(), "entry must not be only whitespace"
     assert "\n" not in line, "entry must be a single line"
-    assert 1 <= len(line) <= 160, "entry must be 1-160 characters"
+    assert 1 <= len(line) <= MAX_CHARS, \
+        "entry must be 1-MAX_CHARS characters"
 
 
 def verify_written(target: Path, line: str) -> None:
